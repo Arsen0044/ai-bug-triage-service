@@ -1,0 +1,46 @@
+{
+  "action": "created",
+  "data": {
+    "event": {
+      "event_id": "evt-4923-demo",
+      "issue_id": "4923",
+      "project": "billing-core",
+      "title": "sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached",
+      "environment": "production",
+      "release": "billing-core@2.14.3",
+      "level": "error",
+      "web_url": "https://sentry.io/organizations/demo/issues/4923/",
+      "user_count": 45,
+      "exception": {
+        "values": [
+          {
+            "type": "TimeoutError",
+            "value": "QueuePool limit of size 5 overflow 10 reached, connection timed out for user.email=client@example.com Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjMifQ.sig",
+            "stacktrace": {
+              "frames": [
+                {
+                  "filename": "payments/stripe_adapter.py",
+                  "function": "charge_customer",
+                  "lineno": 142,
+                  "in_app": true
+                },
+                {
+                  "filename": "payments/checkout_service.py",
+                  "function": "finalize_order",
+                  "lineno": 88,
+                  "in_app": true
+                },
+                {
+                  "filename": "sqlalchemy/pool/impl.py",
+                  "function": "_do_get",
+                  "lineno": 168,
+                  "in_app": false
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}
